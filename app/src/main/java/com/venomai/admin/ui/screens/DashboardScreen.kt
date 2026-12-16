@@ -58,7 +58,7 @@ fun DashboardScreen(
             ) {
                 if (matchedUsers.isEmpty() && matchedKeys.isEmpty()) {
                     VcMiniCard(modifier = Modifier.fillMaxWidth()) {
-                        Text("No live RTDB records matched "$q".", color = c.textSecondary, fontSize = 12.sp)
+                        Text("No live RTDB records matched '$q'.", color = c.textSecondary, fontSize = 12.sp)
                     }
                 } else {
                     matchedUsers.take(5).forEach { u ->
