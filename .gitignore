@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+app/google-services.json
+*.jks
+*.keystore
+*.p12
+SIGNING_CREDENTIALS_KEEP_PRIVATE.txt
+.DS_Store

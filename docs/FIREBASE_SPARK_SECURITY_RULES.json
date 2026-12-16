@@ -1,0 +1,50 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "public": {
+      ".read": true,
+      ".write": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || (root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true && root.child('admin_allowlist/lockdown_mode').val() !== true))"
+    },
+    "licenses_public_status": {
+      ".read": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true)",
+      "$keyId": {
+        ".read": true,
+        ".write": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || (root.child('admin_allowlist/sub_admins').child(auth.uid).child('canManageLicenses').val() === true && root.child('admin_allowlist/lockdown_mode').val() !== true))"
+      }
+    },
+    "license_device_bindings": {
+      ".read": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true)",
+      ".write": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || (root.child('admin_allowlist/sub_admins').child(auth.uid).child('canManageLicenses').val() === true && root.child('admin_allowlist/lockdown_mode').val() !== true))"
+    },
+    "users": {
+      ".read": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true)",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || (root.child('admin_allowlist/sub_admins').child(auth.uid).child('canManageUsers').val() === true && root.child('admin_allowlist/lockdown_mode').val() !== true))"
+      }
+    },
+    "free_voice_usage": {
+      ".read": "auth != null && root.child('admin_allowlist/owners').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admin_allowlist/owners').child(auth.uid).val() === true"
+    },
+    "admin_allowlist": {
+      ".read": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true)",
+      ".write": "auth != null && root.child('admin_allowlist/owners').child(auth.uid).val() === true"
+    },
+    "admin_sessions": {
+      ".read": "auth != null && root.child('admin_allowlist/owners').child(auth.uid).val() === true",
+      ".write": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true)"
+    },
+    "admin_audit_logs": {
+      ".read": "auth != null && (root.child('admin_allowlist/owners').child(auth.uid).val() === true || root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true)",
+      "$logId": {
+        ".write": "auth != null && ((root.child('admin_allowlist/owners').child(auth.uid).val() === true) || (!data.exists() && newData.exists() && root.child('admin_allowlist/sub_admins').child(auth.uid).child('enabled').val() === true && root.child('admin_allowlist/lockdown_mode').val() !== true))"
+      }
+    },
+    "admin_records": {
+      ".read": "auth != null && root.child('admin_allowlist/owners').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admin_allowlist/owners').child(auth.uid).val() === true"
+    }
+  }
+}
