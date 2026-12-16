@@ -268,7 +268,7 @@ fun VenomCommandRoot(
                     }
                 }
             ) { innerPadding ->
-                Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+                Box(modifier = Modifier.fillMaxSize().background(c.bgGradient).padding(innerPadding)) {
                     when (state.selectedTab) {
                         BottomNavTab.DASHBOARD -> DashboardScreen(state = state, onNavigateTab = { vm.selectTab(it) })
                         BottomNavTab.USERS_KEYS -> UsersAndKeysHubScreen(state = state, vm = vm)

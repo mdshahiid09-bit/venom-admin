@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.venomai.admin.R
 import com.venomai.admin.data.RtdbConnectionState
 import com.venomai.admin.ui.theme.LocalVcColors
+import com.venomai.admin.ui.theme.VenomAdminDimens
 import com.venomai.admin.viewmodel.ConfirmGuardRequest
 
 @Composable
@@ -70,28 +71,29 @@ fun VcSectionCard(
     val c = LocalVcColors.current
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
-        color = c.cardSurface,
-        border = BorderStroke(1.dp, c.borderSubtle)
+        shape = RoundedCornerShape(VenomAdminDimens.CardRadius),
+        color = c.glassFill,
+        border = BorderStroke(1.2.dp, c.neonBorderGradient),
+        shadowElevation = 6.dp
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(34.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(14.dp))
                         .background(c.accentSoft),
                     contentAlignment = Alignment.Center
                 ) {
-                    VcIcon(iconRes, title, tint = c.accent, size = 18.dp)
+                    VcIcon(iconRes, title, tint = c.accent, size = 20.dp)
                 }
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
                         color = c.textPrimary,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
                     )
                     if (subtitle.isNotBlank()) {
                         Text(
@@ -102,7 +104,7 @@ fun VcSectionCard(
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
             content()
         }
     }
@@ -119,11 +121,46 @@ fun VcMiniCard(
     val baseMod = if (onClick != null) modifier.clickable { onClick() } else modifier
     Surface(
         modifier = baseMod,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(VenomAdminDimens.MiniCardRadius),
         color = c.miniCardSurface,
-        border = BorderStroke(1.dp, if (highlightBorder) c.accent else c.borderSubtle)
+        border = BorderStroke(
+            width = if (highlightBorder) 1.3.dp else 1.dp,
+            color = if (highlightBorder) c.accent else c.borderSubtle
+        )
     ) {
-        Column(modifier = Modifier.padding(12.dp), content = content)
+        Column(modifier = Modifier.padding(14.dp), content = content)
+    }
+}
+
+@Composable
+fun VcGradientPillButton(
+    text: String,
+    @DrawableRes iconRes: Int,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val c = LocalVcColors.current
+    val shape = RoundedCornerShape(VenomAdminDimens.PillRadius)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(if (enabled) c.ctaGradient else c.neonBorderGradient)
+            .clickable(enabled = enabled) { onClick() }
+            .padding(vertical = 14.dp, horizontal = 18.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            VcIcon(iconRes, text, tint = Color(0xFF060A17), size = 18.dp)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = text,
+                color = Color(0xFF060A17),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
     }
 }
 
@@ -144,10 +181,10 @@ fun VcStatusPill(
     Surface(
         shape = RoundedCornerShape(999.dp),
         color = c.miniCardSurface,
-        border = BorderStroke(1.dp, dotColor.copy(alpha = 0.65f))
+        border = BorderStroke(1.dp, dotColor.copy(alpha = 0.75f))
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -161,7 +198,7 @@ fun VcStatusPill(
                 text = label,
                 color = c.textPrimary,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.SemiBold
             )
         }
     }
@@ -192,12 +229,12 @@ fun VcMaskedRow(
         }
         if (isMasked && rawValue.isNotBlank()) {
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(10.dp),
                 color = c.accentSoft,
                 modifier = Modifier.clickable { onRevealClick() }
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     VcIcon(R.drawable.ic_vc_eye, "Reveal", tint = c.accent, size = 14.dp)
@@ -220,7 +257,8 @@ fun VcConfirmGuardDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = c.cardSurface,
+        containerColor = c.glassFill,
+        shape = RoundedCornerShape(VenomAdminDimens.CardRadius),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 VcIcon(R.drawable.ic_vc_warning, "Confirm", tint = c.warning, size = 20.dp)
@@ -250,13 +288,17 @@ fun VcConfirmGuardDialog(
                     onDismiss()
                 },
                 enabled = canConfirm,
+                shape = RoundedCornerShape(VenomAdminDimens.PillRadius),
                 colors = ButtonDefaults.buttonColors(containerColor = c.danger)
             ) {
-                Text(request.confirmLabel, color = Color.White)
+                Text(request.confirmLabel, color = Color.White, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
+            OutlinedButton(
+                onClick = onDismiss,
+                shape = RoundedCornerShape(VenomAdminDimens.PillRadius)
+            ) {
                 Text("Cancel", color = c.textPrimary)
             }
         }
